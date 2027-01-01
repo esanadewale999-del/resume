@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run CV Website (Frontend + Backend)",
+      "type": "shell",
+      "command": "py",
+      "args": ["app.py"],
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Share Localhost Public URL (SSH Tunnel)",
+      "type": "shell",
+      "command": "ssh",
+      "args": ["-o", "StrictHostKeyChecking=accept-new", "-R", "80:127.0.0.1:5000", "nokey@localhost.run"],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
